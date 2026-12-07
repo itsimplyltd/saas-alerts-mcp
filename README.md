@@ -134,6 +134,8 @@ docker run \
 
 ## Development
 
+The `@wyre-technology/node-saas-alerts` dependency is vendored under `vendor/wyre/` (see `vendor/wyre/manifest.json`), so no registry token is needed to install or build.
+
 ```bash
 npm install
 npm run build
