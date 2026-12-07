@@ -1,5 +1,5 @@
 # Multi-stage build for efficient container size
-FROM node:26-alpine AS builder
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS builder
 
 # Build arguments
 ARG VERSION="unknown"
@@ -26,7 +26,7 @@ RUN npm run build
 RUN npm prune --omit=dev
 
 # Production stage
-FROM node:26-alpine AS production
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS production
 
 # Create a non-root user for security
 RUN addgroup -g 1001 -S saasalerts && \
