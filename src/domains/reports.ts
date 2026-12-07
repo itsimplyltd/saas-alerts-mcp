@@ -1,6 +1,7 @@
 import type { Tool } from '@modelcontextprotocol/sdk/types.js';
 import type { DomainHandler, DomainHandlerExtra, CallToolResult } from '../utils/types.js';
 import { getClient } from '../utils/client.js';
+import { checkIds } from '../utils/ids.js';
 import { ok, emptyGuard } from '../utils/results.js';
 import { guardDestructive } from '../elicitation/forms.js';
 
@@ -85,6 +86,9 @@ async function handleCall(
   args: Record<string, unknown>,
   extra?: DomainHandlerExtra
 ): Promise<CallToolResult> {
+  const invalid = checkIds(args);
+  if (invalid) return invalid;
+
   const client = getClient();
 
   switch (name) {
