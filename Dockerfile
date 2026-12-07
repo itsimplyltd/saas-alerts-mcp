@@ -5,13 +5,13 @@ FROM node:26-alpine AS builder
 ARG VERSION="unknown"
 ARG COMMIT_SHA="unknown"
 ARG BUILD_DATE="unknown"
-ARG NODE_AUTH_TOKEN
 
 # Set working directory
 WORKDIR /app
 
-# Copy package files and .npmrc for GitHub Packages auth
+# Copy package files, the fail-closed .npmrc and the vendored @wyre-* tarballs
 COPY package*.json .npmrc ./
+COPY vendor/ ./vendor/
 
 # Install dependencies (--ignore-scripts prevents 'prepare' from running before source is copied)
 RUN npm ci --ignore-scripts
@@ -22,11 +22,8 @@ COPY . .
 # Build the application
 RUN npm run build
 
-# Prune dev dependencies in builder stage (while .npmrc auth is still available)
+# Prune dev dependencies in builder stage
 RUN npm prune --omit=dev
-
-# Remove .npmrc so auth token is not leaked into production image
-RUN rm -f .npmrc
 
 # Production stage
 FROM node:26-alpine AS production

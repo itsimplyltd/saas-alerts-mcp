@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "packages": [
+    {
+      "name": "@wyre-technology/node-saas-alerts",
+      "version": "1.0.0",
+      "upstreamRepo": "WYRE-AI/node-saas-alerts",
+      "tag": "v1.0.0",
+      "commit": "95c78ef0588daabe5297d9699f42af28fdfb22a2",
+      "license": "Apache-2.0",
+      "tarball": "vendor/wyre/wyre-technology-node-saas-alerts-1.0.0.tgz",
+      "integrity": "sha512-1/f2Qlxd0+64YegpyozR55oEgNea5d0DZghmNFd4pAYb2Wa0p4U4v7kVzUE7/PypdBYGa/6YTqMXKB64NKFPbg==",
+      "build": {
+        "runUrl": "https://github.com/itsimplyltd/ops/actions/runs/47795153385",
+        "node": "26.13.1",
+        "npm": "11.20.0",
+        "command": "npm ci --ignore-scripts && npm run build && npm pack --ignore-scripts"
+      }
+    }
+  ]
+}

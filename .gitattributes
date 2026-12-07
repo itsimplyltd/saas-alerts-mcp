@@ -1,1 +1,3 @@
 src/itsl/s2s-v3.ts text eol=lf
+
+vendor/wyre/*.tgz binary

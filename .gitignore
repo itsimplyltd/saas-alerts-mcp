@@ -26,3 +26,4 @@ dev-debug.log
 # SDD execution scratch / starlog
 .superpowers/
 .starlog/
+!vendor/wyre/*.tgz
