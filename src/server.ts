@@ -4,7 +4,8 @@ import { getNavigationTools, DOMAINS } from './domains/navigation.js';
 import { getDomainHandler } from './domains/index.js';
 import { getCredentials } from './utils/client.js';
 import { logger } from './utils/logger.js';
-import type { DomainName } from './utils/types.js';
+import type { DomainName, CallToolResult } from './utils/types.js';
+import { wrapToolResult } from './utils/untrusted-content.js';
 import { registerPromptHandlers } from './prompts.js';
 import { isAllowedTool, readOnlyRefusalText, effectiveWriteMode, allowWritesForRequest } from './utils/readOnly.js';
 
@@ -32,7 +33,16 @@ export function createServer(options: CreateServerOptions = {}): Server {
     return { tools: allTools.filter(t => isAllowedTool(t, allowWrites)) };
   });
 
+  // Single point where tool results are returned: mark vendor free text as data.
   server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {
+    const result = await dispatchTool(request, extra);
+    return wrapToolResult(request.params.name, result);
+  });
+
+  async function dispatchTool(
+    request: { params: { name: string; arguments?: Record<string, unknown> } },
+    extra: unknown
+  ): Promise<CallToolResult> {
     const { name, arguments: args } = request.params;
 
     // Second-layer read-only guard: resolve the tool object by name and refuse
@@ -115,7 +125,7 @@ export function createServer(options: CreateServerOptions = {}): Server {
       content: [{ type: 'text' as const, text: `Unknown tool: ${name}. Call conduit__my_access to see which tools you can use under the gateway, or saas_alerts_navigate to browse available tools when running standalone.` }],
       isError: true,
     };
-  });
+  }
 
   return server;
 }
