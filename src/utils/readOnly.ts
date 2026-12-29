@@ -2,7 +2,7 @@ import type { Tool } from '@modelcontextprotocol/sdk/types.js';
 import { logger } from './logger.js';
 
 /**
- * IT Simply fork: fail-closed read-only mode.
+ * Fork addition: fail-closed read-only mode.
  *
  * SAAS_ALERTS_WRITE_MODE (exact, lowercase; anything else, including unset, is 'off'):
  *   off          read-only (default)

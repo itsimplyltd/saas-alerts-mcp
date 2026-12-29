@@ -18,7 +18,7 @@ export function createServer(options: CreateServerOptions = {}): Server {
   const allowWrites =
     options.allowWrites ?? allowWritesForRequest(effectiveWriteMode('stdio', false), undefined);
   const server = new Server(
-    { name: 'saas-alerts-mcp', version: '1.2.9-itsl1' },
+    { name: 'saas-alerts-mcp', version: '1.2.9-fork1' },
     { capabilities: { tools: {}, logging: {}, prompts: {} } }
   );
 

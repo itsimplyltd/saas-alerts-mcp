@@ -1,6 +1,6 @@
 /**
  * TEST HELPER ONLY. A port of the gateway signer (MCP-Gateway
- * cred-router/src/s2sV3.js at commit 0cadb83, s2sHeaderV3 + canonicalV3), kept
+ * cred-router/src/s2sV3.js, s2sHeaderV3 + canonicalV3), kept
  * independent of the vendored verifier so the two cannot share a bug.
  */
 import { createHash, createHmac, randomBytes } from 'node:crypto';

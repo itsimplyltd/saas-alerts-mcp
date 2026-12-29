@@ -1,6 +1,6 @@
 /**
  * Untrusted-content marking for tool results that carry externally-authored
- * text (Security-Review GW-061).
+ * text.
  *
  * THE PROBLEM. SaaS Alerts events quote text that outsiders control: user
  * agents, file names, display names, customer and organisation names, device

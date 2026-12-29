@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Fail-closed read-only mode (IT Simply fork, version `1.2.9-itsl1`). Only
+- Fail-closed read-only mode (this fork, version `1.2.9-fork1`). Only
   tools with `annotations.readOnlyHint === true` are listed, shown by
   `saas_alerts_navigate` or callable by default; write tools are refused
   before the SaaS Alerts client is invoked. `SAAS_ALERTS_WRITE_MODE` selects

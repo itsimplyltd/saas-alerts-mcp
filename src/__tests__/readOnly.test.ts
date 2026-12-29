@@ -1,5 +1,5 @@
 /**
- * IT Simply fork: fail-closed read-only mode (second layer behind the gateway).
+ * Fork addition: fail-closed read-only mode (second layer behind the gateway).
  *
  * The 22-name list below is a deliberate tripwire: when an upstream sync adds
  * or renames a tool, this test fails and forces a conscious review of whether
