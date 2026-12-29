@@ -144,7 +144,7 @@ npm run lint
 node scripts/lint-destructive-warnings.mjs src
 ```
 
-## Read-only mode (IT Simply fork)
+## Read-only mode (this fork)
 
 This fork is read-only by default. Tools whose `annotations.readOnlyHint` is not exactly `true` (customer create/update/delete/whitelists, partner branding, scheduled report create/delete) are hidden from `tools/list` and `saas_alerts_navigate`, and a `tools/call` for one is refused before the SaaS Alerts client is ever invoked. The decision uses the tools' own annotations, so a new upstream tool without `readOnlyHint: true` is refused (fails closed).
 

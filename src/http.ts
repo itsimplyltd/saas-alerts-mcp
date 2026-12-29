@@ -5,7 +5,7 @@ import { logReadOnlyStartup, effectiveWriteMode, allowWritesForRequest, TIER_HEA
 import { runWithCredentials } from './utils/client.js';
 import { logger } from './utils/logger.js';
 import { verifyS2sHeader } from './s2s-verify.js';
-import { NonceCache, ReportRateLimiter, handleGatewayRequest } from './itsl/s2s-v3.js';
+import { NonceCache, ReportRateLimiter, handleGatewayRequest } from './s2s/s2s-v3.js';
 
 // Conduit service-to-service auth (gateway#377 parity). HTTP startup fails
 // closed. An empty CONDUIT_S2S_SECRET refuses to boot unless
